@@ -433,7 +433,7 @@ Ejemplos de decisiones guiadas por TDD:
 
 ## 11. Robustez y operación
 
-- **Descarga controlada**: los providers se consultan con un m�ximo de 4 en paralelo (mapWithConcurrency).
+- **Descarga controlada**: los providers se consultan con un máximo de 4 en paralelo (mapWithConcurrency).
 - **Aislamiento de fallos por provider**: si Epic cae, Steam/GOG/etc. se
   guardan igualmente; el resumen indica `ok:false` y el error.
 - **Timeout y reintentos** en todas las llamadas salientes
