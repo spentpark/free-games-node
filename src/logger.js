@@ -6,6 +6,17 @@
 
 export const LOG_LEVELS = Object.freeze(['debug', 'info', 'warn', 'error', 'silent']);
 
+/** Logger que descarta todo (útil en tests y dependencias opcionales). */
+export const NOOP_LOGGER = Object.freeze({
+  debug() {},
+  info() {},
+  warn() {},
+  error() {},
+  child() {
+    return this;
+  },
+});
+
 const LEVEL_WEIGHTS = Object.freeze({
   debug: 10,
   info: 20,

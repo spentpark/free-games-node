@@ -1,0 +1,123 @@
+{
+  "pages": 2,
+  "productCount": 60,
+  "products": [
+    {
+      "id": "1940274368",
+      "title": "Knytt Classic",
+      "storeLink": "https://www.gog.com/en/game/knytt_classic",
+      "coverHorizontal": "https://images.gog-statics.com/cb9a5ff80745b15ad261f7aca774c066576e814d3f217ea6b24b018ff040586b.png",
+      "coverVertical": "https://images.gog-statics.com/089b7e7d8635a4efb3fe6ef6b8538725d67039445c77e55b85b3003170b1c8cd.jpg",
+      "price": {
+        "final": "$0.00",
+        "base": "$0.00",
+        "discount": null,
+        "finalMoney": {
+          "amount": "0.00",
+          "currency": "USD",
+          "discount": "0.00"
+        },
+        "baseMoney": {
+          "amount": "0.00",
+          "currency": "USD"
+        }
+      },
+      "releaseDate": "2026.08.10",
+      "productType": "game",
+      "developers": [
+        "Bit Kid, Inc."
+      ],
+      "publishers": [
+        "Bit Kid, Inc."
+      ]
+    },
+    {
+      "id": "1374090799",
+      "title": "Lumina Veil",
+      "storeLink": "https://www.gog.com/en/game/lumina_veil",
+      "coverHorizontal": "https://images.gog-statics.com/1093aa57c24d7c3124a03e2ac55a95c1d2272a815c612a869507cccb7b636116.png",
+      "coverVertical": "https://images.gog-statics.com/5d3732cc6c2e6286dee53185ee9fb170904fa6b973f556cb562ae89b3da9926d.jpg",
+      "price": {
+        "final": "$0.00",
+        "base": "$0.00",
+        "discount": null,
+        "finalMoney": {
+          "amount": "0.00",
+          "currency": "USD",
+          "discount": "0.00"
+        },
+        "baseMoney": {
+          "amount": "0.00",
+          "currency": "USD"
+        }
+      },
+      "releaseDate": "2026.06.22",
+      "productType": "game",
+      "developers": [
+        "Hamster Cafe"
+      ],
+      "publishers": [
+        "Hamster Cafe"
+      ]
+    },
+    {
+      "id": "2073856718",
+      "title": "Hidden Capybaras with Orange and Pumpkins: Spooky Halloween Edition",
+      "storeLink": "https://www.gog.com/en/game/hidden_capybaras_with_orange_and_pumpkins_spooky_halloween_edition",
+      "coverHorizontal": "https://images.gog-statics.com/55d98423768aeaa0a35c7cc182f2ac58c545a27eb561eca6f8dc5cd41066130b.png",
+      "coverVertical": "https://images.gog-statics.com/6dc80e246c38d7a9b3025d91fb64540cc7b54f0d7f890dbb4a4c24d28168502d.jpg",
+      "price": {
+        "final": "$0.00",
+        "base": "$0.00",
+        "discount": null,
+        "finalMoney": {
+          "amount": "0.00",
+          "currency": "USD",
+          "discount": "0.00"
+        },
+        "baseMoney": {
+          "amount": "0.00",
+          "currency": "USD"
+        }
+      },
+      "releaseDate": "2024.10.28",
+      "productType": "game",
+      "developers": [
+        "Whimsical Universes"
+      ],
+      "publishers": [
+        "Whimsical Universes"
+      ]
+    },
+    {
+      "id": "1441199941",
+      "title": "The Witcher 3 REDkit",
+      "storeLink": "https://www.gog.com/en/game/the_witcher_3_redkit",
+      "coverHorizontal": "https://images.gog-statics.com/6808c0f7f179257a0eb94000b5062b87ae4afc2037119e67f30b7d68d148b59b.png",
+      "coverVertical": "https://images.gog-statics.com/1da93b20a0389c37d3da140a7b320489030f8d3df31cf9ae11869ebdcabc5e94.jpg",
+      "price": {
+        "final": "$0.00",
+        "base": "$0.00",
+        "discount": null,
+        "finalMoney": {
+          "amount": "0.00",
+          "currency": "USD",
+          "discount": "0.00"
+        },
+        "baseMoney": {
+          "amount": "0.00",
+          "currency": "USD"
+        }
+      },
+      "releaseDate": "2024.05.21",
+      "productType": "game",
+      "developers": [
+        "CD PROJEKT RED",
+        "Yigsoft"
+      ],
+      "publishers": [
+        "CD PROJEKT RED"
+      ]
+    }
+  ]
+}

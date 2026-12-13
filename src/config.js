@@ -20,7 +20,7 @@ export const ALL_PROVIDER_IDS = Object.freeze([
 export const DEFAULT_ENDPOINTS = Object.freeze({
   epic: 'https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=en-US&country=US',
   steam:
-    'https://store.steampowered.com/search/results/?query&start=0&count=100&sort_by=Price_ASC&specials=1&maxprice=free&category1=998&cc=us&l=en',
+    'https://store.steampowered.com/search/results/?query&start=0&count=100&sort_by=Price_ASC&specials=1&infinite=1&maxprice=free&cc=us&l=en',
   gog: 'https://catalog.gog.com/v1/catalog?limit=48&tags=freegame&productType=in:game&countryCode=US&locale=en-US',
   ubisoft: 'https://store.ubi.com/us/free-games/?start=0&sz=24&format=ajax',
   microsoft:

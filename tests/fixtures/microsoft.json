@@ -1,0 +1,521 @@
+{
+  "Payload": {
+    "SearchResults": [
+      {
+        "ProductId": "9WZDNCRFJ26J",
+        "Title": "Asphalt 8: Airborne",
+        "ProductFamilyName": "Games",
+        "Price": 0,
+        "DisplayPrice": "Free",
+        "LongDescription": "LEAVE GRAVITY IN THE DUST!\n• 450+ OFFICIAL SPEED MACHINES: Ferrari, Ducati, Lamborghini, McLaren, Bugatti, Mercedes, Audi, Ford, Chevrolet… From bikes to cars, we got ‘em all!\n• STUNNING GRAPHICS: Interactions between the vehicles, environments & tracks are fully physics-based!\n• INTENSE ARCADE GAMEPLAY: Feel the thrill of gravity-defying racing across 50+ high-speed tracks!\n• HIGH-OCTANE MULTIPLAYER EXPERIENCE: Race in real-time multiplayer action for up to 12 opponents & dare your friends to ghost races!\n• WIN BIG: Participate in our Limited-Time Events to stack up amazing & exclusive rewards! \n• MASSIVE CONTENT DEPTH: 400+ career events, 1,500 car mastery challenges, 6 unique game modes, car collections. An endless stream of single-player content!\n• CUSTOMIZE & UPGRADE YOUR RIDES: With over 2,300 decals, take down your opponents with style!\n \n470 MILLION PLAYERS CAN’T BE WRONG!\nTAKE A SPIN WITH THE FRONTRUNNER AMONG RACING GAMES!\n\nACCLAIMED BY PLAYERS & THE PRESS!\nWINNER: **MWC Best Mobile Game App**\nWINNER: **Pocket Gamer Best Sports/Racing Game Award**\nPERFECT SCORE: ** 5/5 – TouchArcade**\nPERFECT SCORE: ** 5/5 – AppSpy**\nPERFECT SCORE: ** 5/5 – Slide to Play**\nPERFECT SCORE: ",
+        "Images": [
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.61137.9007199266242715.895d809e-77a3-44ac-a9f7-b4127c9075b9.83689de7-0c80-4e88-a1f0-9da6a7b5badf",
+            "Height": 300,
+            "Width": 300
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "Poster",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.47145.9007199266242715.895d809e-77a3-44ac-a9f7-b4127c9075b9.ff05decb-0970-4713-83e0-e7f8558c1b75",
+            "Height": 1080,
+            "Width": 720
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "BoxArt",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.17117.9007199266242715.895d809e-77a3-44ac-a9f7-b4127c9075b9.cff66484-f187-46cf-a1e7-89e0b70ecca8",
+            "Height": 1080,
+            "Width": 1080
+          }
+        ],
+        "PublisherName": "GAMELOFT  SA",
+        "ReleaseDate": "2013-11-13T02:56:16.6146894Z",
+        "Categories": [
+          "Racing & flying",
+          "Simulation",
+          "Sports"
+        ],
+        "TypeTag": "app"
+      },
+      {
+        "ProductId": "9PDCK6NPF4TX",
+        "Title": "Code of War: War Guns Shooter games",
+        "ProductFamilyName": "Games",
+        "Price": 0,
+        "DisplayPrice": "Free",
+        "LongDescription": "🔥 Code of War: The Ultimate Tactical Shooter Experience\n\nCode of War is a cutting-edge shooter game that delivers intense first-person shooter (FPS) action with dynamic battles and tactical gameplay. As a top-tier online shooter, this game offers a thrilling combination of realistic shooter mechanics and visually stunning 3D shooter environments, perfect for fans of military shooters, war games, and battle shooters.\n\nIn Code of War, players are thrown into fast-paced combat shooter scenarios, engaging in gun battles against other players from around the globe. With a strong focus on PvP shooter modes, this multiplayer shooter experience offers both team-based shooter gameplay and competitive squad-based shooter modes. The dynamic battles unfold across various battlefield shooter settings, from gritty urban warfare to large-scale war simulations, where strategic thinking and quick reflexes are key to survival.\n\nTake control of a wide range of sniper shooters, mastering precision and skill in intense sniper combat or leading your squad to victory in intense gun combat scenarios. Customize your loadout with endless weapon upgrades, ensuring you stay on top of every firefight. The gam",
+        "Images": [
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.53667.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.16d528a5-7510-48a7-a0cc-ab29e2a37c7c",
+            "Height": 100,
+            "Width": 100
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.61009.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.b0d26051-70c1-4af8-a9e6-50c5e122901b",
+            "Height": 150,
+            "Width": 150
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.60590.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.2782a5af-05c2-4f81-85f5-8bed7b8e3899",
+            "Height": 225,
+            "Width": 225
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.14414.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.b56ae0e0-78f7-4bf7-bcae-3572fd31cf73",
+            "Height": 300,
+            "Width": 300
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.45308.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.7ffd6221-b611-4441-9319-3ca23b0e2208",
+            "Height": 310,
+            "Width": 310
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.36098.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.cf5f44ee-b8d3-4186-830c-22d3e1668f9c",
+            "Height": 465,
+            "Width": 465
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.23471.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.912dd627-6d52-468a-b7e4-e601af1282d2",
+            "Height": 620,
+            "Width": 620
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.17684.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.89d22fc7-9408-42ff-b34a-db5f77274c30",
+            "Height": 150,
+            "Width": 310
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.16352.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.7c2bb2a4-ee4b-46d3-a730-83b81bfa5767",
+            "Height": 225,
+            "Width": 465
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.55579.14156614195858021.b820a210-9209-44c9-b631-6629f288bcc5.5ba61e7c-ccce-45c8-81bd-0503d696a8f8",
+            "Height": 300,
+            "Width": 620
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "#000000",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.6752.14156614195858021.2acef9bf-7036-4d05-86b8-85c4ebae6354.8b0a6abb-7504-4030-b4c8-a8ac99da7bfa",
+            "Height": 300,
+            "Width": 300
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "Poster",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.49443.14156614195858021.2acef9bf-7036-4d05-86b8-85c4ebae6354.3ab3e46f-e11c-48bf-b79c-df267d4c405d",
+            "Height": 1080,
+            "Width": 720
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "BoxArt",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.39887.14156614195858021.9aede427-adf6-43b4-94e4-3f1078a494a1.bbb356ae-67d3-4087-9738-8ab84b167731",
+            "Height": 1080,
+            "Width": 1080
+          }
+        ],
+        "PublisherName": "XDEVS LIMITED",
+        "ReleaseDate": "2022-08-08T10:20:38.5464157Z",
+        "Categories": [
+          "Action & adventure",
+          "Role playing",
+          "Simulation",
+          "Shooter"
+        ],
+        "TypeTag": "app"
+      },
+      {
+        "ProductId": "9PCLGHK7DCKT",
+        "Title": "Truck Simulator - Car Parking & Driving",
+        "ProductFamilyName": "Games",
+        "Price": 0,
+        "DisplayPrice": "Free",
+        "LongDescription": "Become a real truck driver and get a unique driving experience in the best truck game! \n\nAs a truck driver, you need to travel across the open world and deliver cargo to various cities and countries. Transport new types of cargo to get more rewards and money for delivery. With the money you earn, you can buy a new truck or customize the trucks you've already have. \n\nGame Features :\nOpen World - Detailed and realistic locations with long distance routes;\nCargo Types - Each cargo has its own transportation features, but your task is to deliver it in perfect condition to the destination on time;\nDriver - Keep track of your indicators. Like any person, the driver sometimes needs rest and food;\nTrucks - Wide range of a motor vehicle designed to transport cargo;\nCustomization - Customize your trucks with AI-generated decals;\nGarage - You are completely free to choose which truck you want to drive. You can expand your auto park and buy new trucks or customize the truck that you like. \n\nDeliver cargoes and enjoy the career!\n\nhttps://pulsarstudio.pro/privacy\nhttps://pulsarstudio.pro/tos",
+        "Images": [
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "transparent",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.19291.14167296909461012.77f56d17-e999-43f9-9ef8-796429240d9d.565cd200-8859-47ac-873e-2c24dafbf8ea",
+            "Height": 100,
+            "Width": 100
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "transparent",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.23382.14167296909461012.77f56d17-e999-43f9-9ef8-796429240d9d.321e34fb-ffb8-46ac-a58b-441a6b72f5f9",
+            "Height": 150,
+            "Width": 150
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "transparent",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.11165.14167296909461012.77f56d17-e999-43f9-9ef8-796429240d9d.2eebdb84-c085-420a-87d1-673c565b0cb3",
+            "Height": 300,
+            "Width": 300
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "transparent",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.10687.14167296909461012.77f56d17-e999-43f9-9ef8-796429240d9d.a8cfc7e9-c679-4d7e-8988-21a4c0be2946",
+            "Height": 300,
+            "Width": 300
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "Poster",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.58193.14167296909461012.77f56d17-e999-43f9-9ef8-796429240d9d.c01b8bc3-30ad-4452-bcae-6fc924e09f9a",
+            "Height": 2160,
+            "Width": 1440
+          }
+        ],
+        "PublisherName": "Pulsar Studio, LLP",
+        "ReleaseDate": "2023-07-10T02:55:47.0920051Z",
+        "Categories": [
+          "Action & adventure",
+          "Racing & flying",
+          "Simulation"
+        ],
+        "TypeTag": "app"
+      },
+      {
+        "ProductId": "9WZDNCRDCWK8",
+        "Title": "Hill Climb Racing",
+        "ProductFamilyName": "Games",
+        "Price": 0,
+        "DisplayPrice": "Free",
+        "LongDescription": "One of the most addictive and entertaining physics based driving game ever made! And it's free!\r\n\r\nMeet Newton Bill, the young aspiring uphill racer. He is about to embark on a journey that takes him to where no ride has ever been before. With little respect to the laws of physics, Newton Bill will not rest until he has conquered the highest hills up on the moon!\r\n\r\nFace the challenges of unique hill climbing environments with many different cars. Gain bonuses from daring tricks and collect coins to upgrade your car and reach even higher distances. Watch out though - Bill's stout neck is not what it used to be when he was a kid! And his good ol' gasoline crematorium will easily run out of fuel.\r\n\r\nLike us at Facebook and stay tuned with all new games and updates: http://www.facebook.com/Fingersoft\r\n\r\nWe'd appreciate if you'd report any issues you're having with the game to support@fingersoft.net, please include your device make and model.",
+        "Images": [
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.26931.9007199266379485.2f1584db-ce54-4b7a-bfac-723abfb910bf.f26c2d61-7269-4f39-8019-f4ea5060a543",
+            "Height": 100,
+            "Width": 100
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.microsoft.com/image/apps.29247.9007199266379485.b3732cd3-fcd7-45a5-a03e-57d37e11969e.6351bc8c-bb27-4307-8cd1-008d083cc611",
+            "Height": 150,
+            "Width": 150
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.6397.9007199266379485.bb5c8354-1bc8-4bb4-8539-5fc4f3424669.41074328-3e79-4d4f-a9d5-e447f429cc6f",
+            "Height": 225,
+            "Width": 225
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.60276.9007199266379485.0129a341-a508-4be9-aebb-f759d86a5541.d581f498-93e5-4b1f-82ae-04de5add9f41",
+            "Height": 270,
+            "Width": 270
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.36868.9007199266379485.d3c7f55c-f663-4ffb-9a3c-beb4ebe1de51.b92881ef-dfb0-4a95-94a2-f3f0c111647f",
+            "Height": 310,
+            "Width": 310
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.22936.9007199266379485.50ad062c-605c-42c1-9802-2951c39ab53c.fc4b5148-3757-4a99-8a2c-e20393c9abf6",
+            "Height": 465,
+            "Width": 465
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.27192.9007199266379485.c1ef97c5-cf2f-4dbd-840d-c4c975f1b009.4c147b04-721a-4ac1-b7e9-151ad255f3f3",
+            "Height": 620,
+            "Width": 620
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.8772.9007199266379485.13de53f5-55a3-4983-a776-606abe523191.af8d658d-a984-4715-be0c-37efdb4d33f0",
+            "Height": 150,
+            "Width": 310
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.50933.9007199266379485.9c360531-1cd9-43ab-b713-fd0a7fd3da08.a946530a-ee74-4c27-9f70-1a5579a15e2e",
+            "Height": 225,
+            "Width": 465
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "tile",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.63505.9007199266379485.beed6350-7db1-4828-b841-58027b3bb30d.8707f7dd-89f8-4f6b-bf5b-d28fa9e66f9c",
+            "Height": 300,
+            "Width": 620
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "#2d3133",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.microsoft.com/image/apps.44972.9007199266379485.197540b8-dbff-480d-9e47-9e4d2941360f.a00c225f-5a41-4e33-a1e2-9d825f38c8a9",
+            "Height": 300,
+            "Width": 300
+          }
+        ],
+        "PublisherName": "Fingersoft",
+        "ReleaseDate": "2013-10-18T09:10:54.539511Z",
+        "Categories": [
+          "Racing & flying"
+        ],
+        "TypeTag": "app"
+      },
+      {
+        "ProductId": "9PMF91N3LZ3M",
+        "Title": "Roblox - Windows",
+        "ProductFamilyName": "Games",
+        "Price": 0,
+        "DisplayPrice": "Free",
+        "LongDescription": "ROBLOX – GREAT GAMES ACROSS EVERY GENRE. PLAY FREE\n\nThe range of games on Roblox is unmatched. Relax with cooking, building and simulator games, or jump into racing, shooter battles, and intense survival games. Explore epic RPG adventures, build empires in tycoon games, compete in sports games, or dive into horror, anime, and multiplayer games with friends.\n\nNew games launch on Roblox every day from a global community of developers, including studios, indie teams, and solo creators building ambitious games across every genre. There is always something new to discover.\n\nStart playing some of the most popular games on Roblox today, including Forge, Pixel Quest, World Zero, Scary Shawarma, NFL Universe Football, Gunfight Arena, and K-Pop Demon Hunters.\n\nWHAT YOU CAN DO ON ROBLOX\n\nDISCOVER ONLINE MULTIPLAYER GAMES\n- Dive into adventures, role-playing games, simulators, obstacle courses, and more\n- Explore trending experiences and fun, new games daily\n- Compete in multiplayer battles, run your own business, or embark on epic quests\n\nCREATE YOUR OWN AVATAR\n- Customize your avatar with your favorite clothing, accessories, and hairstyles\n- Discover thousands of user-created avatar items in",
+        "Images": [
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "logo",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.64577.14294982842551334.b7187202-d3a5-4d28-b184-10f299fc8103.3af950d5-3c87-4695-9948-a0b320062045",
+            "Height": 300,
+            "Width": 300
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "BoxArt",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.15542.14294982842551334.bc68eb2f-01f8-451f-85fc-6428e4bd5d81.e499e81b-867d-4917-93a4-72af69489370",
+            "Height": 1080,
+            "Width": 1080
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "Poster",
+            "BackgroundColor": "",
+            "ForegroundColor": "",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.3683.14294982842551334.bc68eb2f-01f8-451f-85fc-6428e4bd5d81.35b3b7f9-a58e-461b-9b11-2e1c4b3c7af2",
+            "Height": 2160,
+            "Width": 1440
+          }
+        ],
+        "PublisherName": "Roblox Corporation",
+        "ReleaseDate": "2025-09-11T17:00:00Z",
+        "Categories": [
+          "Action & adventure",
+          "Family & kids",
+          "Other",
+          "Racing & flying",
+          "Simulation",
+          "Strategy"
+        ],
+        "TypeTag": "app"
+      },
+      {
+        "ProductId": "9P6LNN3KZ75R",
+        "Title": "Fortnite Battle Royale",
+        "ProductFamilyName": "Games",
+        "Price": 0,
+        "DisplayPrice": "Free",
+        "LongDescription": "The next era of Battle Royale is here. Win a Battle Royale, then become an Infinite: drop straight into the middle of a live match with your winning loadout from the last one. Landing in a new match sends a shockwave across the new Barrier Bay map, transforming locations, drawing out rare Sprites, and unlocking new Infinite Rarity weapons, the most powerful gear in the game, for everyone. Win again, and it’s onto the next.\n\nBe the last player standing in Battle Royale and Zero Build, solo or with up to three squadmates. Compete for Leaderboard positions in Ranked play, or experience large scale team battles with Team Rumble.\n\nGetting the bundle/add-on is not necessary to access this content.\n\n©2026 Epic Games, Inc. All rights reserved. Epic, Epic Games, the Epic Games logo, Unreal, Unreal Engine, UE5, the Unreal Engine logo, Fortnite, the Fortnite logo, Fortnite Festival, and Rocket Racing are trademarks or registered trademarks of Epic Games, Inc. in the USA and elsewhere. Rocket League ©2026 Psyonix LLC. All other trademarks are the property of their respective owners.",
+        "Images": [
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "Poster",
+            "BackgroundColor": "#FFFFFF",
+            "ForegroundColor": "#FFFFFF",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.29322.14622094146520822.66c50865-6ec5-461b-a460-acf1117adbcd.acca96ec-d307-4e41-8d4f-1a4898f875e1",
+            "Height": 2160,
+            "Width": 1440
+          },
+          {
+            "$type": "Microsoft.Marketplace.Storefront.Contracts.V2.ImageItem, Microsoft.Marketplace.Storefront.Contracts",
+            "ImageType": "BoxArt",
+            "BackgroundColor": "#FFFFFF",
+            "ForegroundColor": "#FFFFFF",
+            "Caption": "",
+            "ImagePositionInfo": "",
+            "Url": "https://store-images.s-microsoft.com/image/apps.59095.14622094146520822.66c50865-6ec5-461b-a460-acf1117adbcd.ec40ea3b-acad-4c8a-8fcc-d633ce14fd6c",
+            "Height": 2160,
+            "Width": 2160
+          }
+        ],
+        "PublisherName": "Epic Games Inc.",
+        "ReleaseDate": "2023-12-04T18:00:00Z",
+        "Categories": [
+          "Action & adventure"
+        ],
+        "TypeTag": "app"
+      }
+    ]
+  }
+}

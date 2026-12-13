@@ -105,7 +105,10 @@ describe('normalizeGame', () => {
   test('usa now como fetchedAt y acepta un fetchedAt explícito', () => {
     assert.equal(normalizeGame(validGame(), { now: NOW }).fetchedAt, NOW);
     const explicit = new Date('2026-01-01T00:00:00Z');
-    assert.equal(normalizeGame(validGame({ fetchedAt: explicit }), { now: NOW }).fetchedAt, explicit);
+    assert.equal(
+      normalizeGame(validGame({ fetchedAt: explicit }), { now: NOW }).fetchedAt.toISOString(),
+      '2026-01-01T00:00:00.000Z',
+    );
   });
 
   test('convierte campos opcionales vacíos en null', () => {
