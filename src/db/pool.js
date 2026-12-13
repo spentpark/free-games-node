@@ -14,5 +14,8 @@ export function createDatabasePool({ config, createPool = mariadb.createPool }) 
     database: config.db.database,
     connectionLimit: config.db.connectionLimit,
     charset: 'utf8mb4',
+    // Devolver DATETIME como string evita ambigüedades de zona horaria:
+    // la aplicación interpreta siempre las fechas de MariaDB como UTC.
+    dateStrings: true,
   });
 }

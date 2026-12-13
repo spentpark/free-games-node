@@ -1,6 +1,6 @@
 services:
   mariadb:
-    image: mariadb:11.8
+    image: mariadb:11.4
     container_name: free-games-mariadb
     restart: unless-stopped
     environment:

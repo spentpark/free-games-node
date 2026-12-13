@@ -483,6 +483,18 @@ describe('bordes de servicios', () => {
     assert.equal(summary.saved, 0);
   });
 
+  test('valida concurrency del refresco', () => {
+    assert.throws(
+      () =>
+        new FreeGamesService({
+          providers: [],
+          repository: { upsertMany: async () => 0 },
+          concurrency: 0,
+        }),
+      /concurrency/,
+    );
+  });
+
   test('valida offset desmesurado, store no textual y respuesta nula', async () => {
     const service = new GamesQueryService({
       repository: {

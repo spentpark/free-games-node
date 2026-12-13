@@ -1,4 +1,5 @@
 import { gameKey, normalizeGame } from '../domain/game.js';
+import { mapWithConcurrency } from '../lib/concurrency.js';
 import { NOOP_LOGGER } from '../logger.js';
 
 /**
@@ -12,20 +13,31 @@ export class FreeGamesService {
    *   repository: { upsertMany: (games: import('../domain/game.js').Game[]) => Promise<number> },
    *   logger?: object,
    *   clock?: () => Date,
+   *   concurrency?: number,
    * }} options
    */
-  constructor({ providers, repository, logger = NOOP_LOGGER, clock = () => new Date() }) {
+  constructor({
+    providers,
+    repository,
+    logger = NOOP_LOGGER,
+    clock = () => new Date(),
+    concurrency = 4,
+  }) {
     if (!Array.isArray(providers)) {
       throw new Error('FreeGamesService requiere un array de providers');
     }
     if (!repository || typeof repository.upsertMany !== 'function') {
       throw new Error('FreeGamesService requiere un repository válido');
     }
+    if (!Number.isInteger(concurrency) || concurrency < 1) {
+      throw new Error('concurrency debe ser un entero mayor o igual a 1');
+    }
 
     this.providers = providers;
     this.repository = repository;
     this.logger = logger;
     this.clock = clock;
+    this.concurrency = concurrency;
     this.inFlight = null;
   }
 
@@ -57,8 +69,10 @@ export class FreeGamesService {
       providers: this.providers.map((provider) => provider.id),
     });
 
-    const providerResults = await Promise.all(
-      this.providers.map(async (provider) => {
+    const providerResults = await mapWithConcurrency(
+      this.providers,
+      this.concurrency,
+      async (provider) => {
         try {
           const games = await provider.fetchFreeGames();
           if (!Array.isArray(games)) {
@@ -72,7 +86,7 @@ export class FreeGamesService {
           });
           return { provider: provider.id, ok: false, games: [], error: error.message };
         }
-      }),
+      },
     );
 
     const gamesByKey = new Map();

@@ -35,6 +35,7 @@ describe('createDatabasePool', () => {
       database: 'game',
       connectionLimit: 7,
       charset: 'utf8mb4',
+      dateStrings: true,
     });
   });
 
