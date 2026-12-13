@@ -154,4 +154,4 @@ jobs:
 
       - name: Sonar omitido (sin SONAR_TOKEN)
         if: env.SONAR_TOKEN == ''
-        run: echo "SONAR_TOKEN no configurado: se omite el análisis de SonarQube."
+        run: 'echo "SONAR_TOKEN no configurado: se omite el análisis de SonarQube."'
