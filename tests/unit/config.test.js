@@ -1,8 +1,17 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { loadConfig, DEFAULT_ENDPOINTS, ALL_PROVIDER_IDS } from '../../src/config.js';
+import {
+  loadConfig,
+  DEFAULT_ENDPOINTS,
+  ALL_PROVIDER_IDS,
+  DEFAULT_CORS_ORIGINS,
+  JSON_BODY_LIMIT_BYTES,
+} from '../../src/config.js';
 import { ConfigError } from '../../src/lib/errors.js';
+
+const PROD_SECRET = 'secreto-de-produccion-con-mas-de-32-caracteres';
+const PASSWORD_HASH = '$2b$04$abcdefghijklmnopqrstuuJ5YQ0Qh1n6v7w8x9y0z1a2b3c4d5e6f';
 
 describe('loadConfig', () => {
   test('aplica los valores por defecto cuando el entorno está vacío', () => {
@@ -27,7 +36,35 @@ describe('loadConfig', () => {
       runOnStartup: true,
     });
     assert.deepEqual(config.providers, ALL_PROVIDER_IDS);
-    assert.equal(config.refreshToken, null);
+    assert.deepEqual(config.auth, {
+      jwtSecret: '',
+      jwtExpiresIn: '1h',
+      jwtIssuer: 'rss-game-node',
+      jwtAudience: 'rss-game-node-api',
+      username: 'admin',
+      role: 'admin',
+      passwordHash: '',
+      configured: false,
+    });
+    assert.deepEqual(config.security, {
+      corsOrigins: [...DEFAULT_CORS_ORIGINS],
+      trustProxy: false,
+      jsonBodyLimitBytes: JSON_BODY_LIMIT_BYTES,
+      rateLimit: {
+        apiWindowMs: 900000,
+        apiMax: 300,
+        authWindowMs: 900000,
+        authMax: 5,
+      },
+    });
+    assert.deepEqual(config.sentry, {
+      dsn: '',
+      enabled: false,
+      environment: 'development',
+      release: null,
+      tracesSampleRate: 0,
+      debug: false,
+    });
     assert.deepEqual(config.http, { timeoutMs: 15000, retries: 2 });
     assert.deepEqual(config.endpoints, DEFAULT_ENDPOINTS);
   });
@@ -52,7 +89,24 @@ describe('loadConfig', () => {
       PROVIDERS: 'epic, amazon,epic',
       HTTP_TIMEOUT_MS: '5000',
       HTTP_RETRIES: '0',
-      REFRESH_TOKEN: '  token-123  ',
+      JWT_SECRET: PROD_SECRET,
+      JWT_EXPIRES_IN: '2h',
+      JWT_ISSUER: 'issuer-test',
+      JWT_AUDIENCE: 'audience-test',
+      AUTH_USERNAME: 'servicio',
+      AUTH_ROLE: 'admin',
+      AUTH_PASSWORD_HASH: PASSWORD_HASH,
+      CORS_ORIGINS: 'http://a.test, https://b.test/',
+      TRUST_PROXY: 'true',
+      API_RATE_LIMIT_WINDOW_MS: '60000',
+      API_RATE_LIMIT_MAX: '50',
+      AUTH_RATE_LIMIT_WINDOW_MS: '120000',
+      AUTH_RATE_LIMIT_MAX: '3',
+      SENTRY_DSN: 'https://0123456789abcdef0123456789abcdef@o1.ingest.sentry.io/42',
+      SENTRY_ENVIRONMENT: 'staging',
+      SENTRY_RELEASE: 'free-games-node@1.2.3',
+      SENTRY_TRACES_SAMPLE_RATE: '0.25',
+      SENTRY_DEBUG: 'true',
     });
 
     assert.equal(config.nodeEnv, 'production');
@@ -74,12 +128,77 @@ describe('loadConfig', () => {
       runOnStartup: false,
     });
     assert.deepEqual(config.providers, ['epic', 'amazon']);
-    assert.equal(config.refreshToken, 'token-123');
+    assert.deepEqual(config.auth, {
+      jwtSecret: PROD_SECRET,
+      jwtExpiresIn: '2h',
+      jwtIssuer: 'issuer-test',
+      jwtAudience: 'audience-test',
+      username: 'servicio',
+      role: 'admin',
+      passwordHash: PASSWORD_HASH,
+      configured: true,
+    });
+    assert.deepEqual(config.security, {
+      corsOrigins: ['http://a.test', 'https://b.test'],
+      trustProxy: true,
+      jsonBodyLimitBytes: JSON_BODY_LIMIT_BYTES,
+      rateLimit: {
+        apiWindowMs: 60000,
+        apiMax: 50,
+        authWindowMs: 120000,
+        authMax: 3,
+      },
+    });
+    assert.deepEqual(config.sentry, {
+      dsn: 'https://0123456789abcdef0123456789abcdef@o1.ingest.sentry.io/42',
+      enabled: true,
+      environment: 'staging',
+      release: 'free-games-node@1.2.3',
+      tracesSampleRate: 0.25,
+      debug: true,
+    });
     assert.deepEqual(config.http, { timeoutMs: 5000, retries: 0 });
   });
 
-  test('trata los tokens vacíos como ausentes', () => {
-    assert.equal(loadConfig({ REFRESH_TOKEN: '   ' }).refreshToken, null);
+  test('en desarrollo permite arrancar sin JWT configurado (login deshabilitado)', () => {
+    const config = loadConfig({ JWT_SECRET: 'corto', AUTH_PASSWORD_HASH: '' });
+    assert.equal(config.auth.configured, false);
+    assert.equal(config.auth.jwtSecret, 'corto');
+  });
+
+  test('en producción falla cerrado si falta JWT_SECRET', () => {
+    assert.throws(() => loadConfig({ NODE_ENV: 'production' }), (error) => {
+      assert.ok(error instanceof ConfigError);
+      assert.equal(error.field, 'JWT_SECRET');
+      return true;
+    });
+  });
+
+  test('en producción falla cerrado si falta AUTH_PASSWORD_HASH', () => {
+    assert.throws(
+      () => loadConfig({ NODE_ENV: 'production', JWT_SECRET: PROD_SECRET }),
+      (error) => {
+        assert.ok(error instanceof ConfigError);
+        assert.equal(error.field, 'AUTH_PASSWORD_HASH');
+        return true;
+      },
+    );
+  });
+
+  test('en producción exige un secreto de al menos 32 caracteres', () => {
+    assert.throws(
+      () =>
+        loadConfig({
+          NODE_ENV: 'production',
+          JWT_SECRET: 'corto',
+          AUTH_PASSWORD_HASH: PASSWORD_HASH,
+        }),
+      (error) => {
+        assert.ok(error instanceof ConfigError);
+        assert.equal(error.field, 'JWT_SECRET');
+        return true;
+      },
+    );
   });
 
   test('permite sobreescribir los endpoints de las fuentes', () => {
@@ -126,6 +245,7 @@ describe('loadConfig', () => {
   test('rechaza booleanos desconocidos', () => {
     assert.throws(() => loadConfig({ SCHEDULE_ENABLED: 'maybe' }), ConfigError);
     assert.throws(() => loadConfig({ RUN_ON_STARTUP: '2' }), ConfigError);
+    assert.throws(() => loadConfig({ TRUST_PROXY: 'quizá' }), ConfigError);
   });
 
   test('rechaza providers desconocidos', () => {
@@ -142,6 +262,62 @@ describe('loadConfig', () => {
 
   test('rechaza un nombre de base de datos inseguro', () => {
     assert.throws(() => loadConfig({ DB_NAME: 'game; DROP DATABASE game' }), ConfigError);
+  });
+
+  test('rechaza orígenes CORS inválidos o vacíos', () => {
+    assert.throws(() => loadConfig({ CORS_ORIGINS: 'no-es-url' }), (error) => {
+      assert.ok(error instanceof ConfigError);
+      assert.equal(error.field, 'CORS_ORIGINS');
+      return true;
+    });
+    assert.throws(() => loadConfig({ CORS_ORIGINS: '*,http://a.test' }), ConfigError);
+    assert.throws(() => loadConfig({ CORS_ORIGINS: 'ftp://a.test' }), ConfigError);
+    assert.throws(() => loadConfig({ CORS_ORIGINS: ' , ' }), ConfigError);
+  });
+
+  test('rechaza límites de rate limiting fuera de rango', () => {
+    assert.throws(() => loadConfig({ API_RATE_LIMIT_MAX: '0' }), ConfigError);
+    assert.throws(() => loadConfig({ API_RATE_LIMIT_WINDOW_MS: '10' }), ConfigError);
+    assert.throws(() => loadConfig({ AUTH_RATE_LIMIT_MAX: '-1' }), ConfigError);
+  });
+
+  test('Sentry queda deshabilitado sin DSN o con SENTRY_ENABLED=false', () => {
+    assert.equal(loadConfig({}).sentry.enabled, false);
+    assert.equal(
+      loadConfig({
+        SENTRY_DSN: 'https://0123456789abcdef0123456789abcdef@example.test/1',
+        SENTRY_ENABLED: 'false',
+      }).sentry.enabled,
+      false,
+    );
+  });
+
+  test('rechaza un DSN de Sentry inválido', () => {
+    for (const dsn of [
+      'no-es-url',
+      'ftp://public@example.test/1',
+      'https://public-key@example.test/1',
+      'https://public@example.test/no-numerico',
+    ]) {
+      assert.throws(() => loadConfig({ SENTRY_DSN: dsn }), (error) => {
+        assert.ok(error instanceof ConfigError);
+        assert.equal(error.field, 'SENTRY_DSN');
+        return true;
+      });
+    }
+  });
+
+  test('rechaza un tracesSampleRate fuera de [0, 1]', () => {
+    for (const rate of ['-0.1', '1.1', 'abc']) {
+      assert.throws(
+        () => loadConfig({ SENTRY_TRACES_SAMPLE_RATE: rate }),
+        (error) => {
+          assert.ok(error instanceof ConfigError);
+          assert.equal(error.field, 'SENTRY_TRACES_SAMPLE_RATE');
+          return true;
+        },
+      );
+    }
   });
 
   test('rechaza timeouts y reintentos fuera de rango', () => {

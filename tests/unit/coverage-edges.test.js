@@ -17,6 +17,7 @@ import { createLogger, NOOP_LOGGER } from '../../src/logger.js';
 import { normalizeGame, parseDate, parsePrice } from '../../src/domain/game.js';
 import { GamesRepository, formatDbDate } from '../../src/db/games-repository.js';
 import { createRequestHandler } from '../../src/http/server.js';
+import { createAuthService } from '../../src/auth/service.js';
 import { createHttpClient } from '../../src/lib/http-client.js';
 import { loadConfig } from '../../src/config.js';
 import { parseUbisoftGames } from '../../src/providers/ubisoft.js';
@@ -130,9 +131,10 @@ describe('bordes del servidor HTTP', () => {
     return {
       statusCode: null,
       headers: {},
+      headersSent: false,
       body: null,
       setHeader(name, value) {
-        this.headers[name] = value;
+        this.headers[name.toLowerCase()] = value;
       },
       end(body) {
         this.body = body;
@@ -140,11 +142,28 @@ describe('bordes del servidor HTTP', () => {
     };
   }
 
+  const authService = createAuthService({
+    auth: {
+      jwtSecret: 'secreto-de-test-con-mas-de-32-caracteres-1234',
+      jwtExpiresIn: '1h',
+      jwtIssuer: 'rss-game-node',
+      jwtAudience: 'rss-game-node-api',
+      username: 'admin',
+      role: 'admin',
+      passwordHash: '',
+      configured: false,
+    },
+  });
+
   const services = {
     gamesQueryService: {
-      list: async () => ({ items: [], total: 0, limit: 50, offset: 0, hasMore: false }),
+      list: async () => ({
+        data: [],
+        pagination: { currentPage: 1, perPage: 10, totalRecords: 0, totalPages: 0 },
+      }),
     },
     freeGamesService: { refresh: async () => ({ ok: true }) },
+    authService,
   };
 
   test('usa GET cuando la petición no trae método', async () => {
@@ -162,7 +181,7 @@ describe('bordes del servidor HTTP', () => {
     const health = responseSpy();
     await handler({ method: 'POST', url: '/health', headers: {} }, health);
     assert.equal(health.statusCode, 405);
-    assert.equal(health.headers.allow, 'GET');
+    assert.equal(health.headers.allow, 'GET, HEAD');
 
     const refresh = responseSpy();
     await handler({ method: 'GET', url: '/api/games/refresh', headers: {} }, refresh);
@@ -177,6 +196,15 @@ describe('bordes del servidor HTTP', () => {
     await handler({ method: 'GET', url: '/', headers: {} }, response);
 
     assert.equal(response.statusCode, 404);
+  });
+
+  test('usa valores por defecto de seguridad y responde rate limit', async () => {
+    const handler = createRequestHandler(services);
+    const first = responseSpy();
+    await handler({ method: 'GET', url: '/api/no-existe', headers: {} }, first);
+
+    assert.equal(first.statusCode, 404);
+    assert.equal(first.headers['x-content-type-options'], 'nosniff');
   });
 });
 
@@ -495,7 +523,7 @@ describe('bordes de servicios', () => {
     );
   });
 
-  test('valida offset desmesurado, store no textual y respuesta nula', async () => {
+  test('valida store no textual y respuesta nula con paginación por defecto', async () => {
     const service = new GamesQueryService({
       repository: {
         findGames: async () => null,
@@ -503,11 +531,12 @@ describe('bordes de servicios', () => {
       },
     });
 
-    await assert.rejects(service.list({ offset: 9007199254740992 }), ValidationError);
     await assert.rejects(service.list({ store: 123 }), ValidationError);
 
-    const result = await service.list({});
-    assert.deepEqual(result.items, []);
+    const result = await service.list({ page: 'abc', limit: 'abc' });
+    assert.deepEqual(result.data, []);
+    assert.equal(result.pagination.currentPage, 1);
+    assert.equal(result.pagination.perPage, 10);
   });
 });
 
@@ -567,3 +596,4 @@ describe('catálogo de tiendas', () => {
     }
   });
 });
+

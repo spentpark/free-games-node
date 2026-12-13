@@ -67,3 +67,17 @@ export class HttpError extends AppError {
     this.body = body;
   }
 }
+
+export class RequestError extends AppError {
+  /**
+   * Error de petición HTTP (JSON inválido, cuerpo demasiado grande, etc.).
+   *
+   * @param {number} status
+   * @param {string} message
+   */
+  constructor(status, message) {
+    super(message, { code: 'REQUEST_ERROR' });
+    this.status = status;
+  }
+}
+

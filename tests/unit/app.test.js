@@ -2,6 +2,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import bcrypt from 'bcryptjs';
 
 import { createApp } from '../../src/app.js';
 import { loadConfig } from '../../src/config.js';
@@ -10,6 +11,35 @@ const epicFixture = JSON.parse(
   readFileSync(fileURLToPath(new URL('../fixtures/epic.json', import.meta.url)), 'utf8'),
 );
 const NOW = new Date('2026-12-13T17:00:00.000Z');
+const JWT_SECRET = 'secreto-de-test-con-mas-de-32-caracteres-1234';
+const PASSWORD = 'test-password-123';
+const PASSWORD_HASH = bcrypt.hashSync(PASSWORD, 4);
+
+function createErrorTrackerSpy() {
+  return {
+    captures: [],
+    checkIns: [],
+    captureException(error, context) {
+      this.captures.push({ error, context });
+      return true;
+    },
+    log() {
+      return true;
+    },
+    startCheckIn(slug, config) {
+      this.checkIns.push({ type: 'start', slug, config });
+      return 'check-in-1';
+    },
+    finishCheckIn(checkInId, status) {
+      this.checkIns.push({ type: 'finish', checkInId, status });
+      return true;
+    },
+  };
+}
+
+function authHeaders(token) {
+  return { authorization: `Bearer ${token}` };
+}
 
 function createLoggerSpy() {
   return {
@@ -68,6 +98,10 @@ function createConfig(overrides = {}) {
       EPIC_URL: 'https://epic.test/api',
       SCHEDULE_ENABLED: 'false',
       SCHEDULE_TIMEZONE: 'UTC',
+      JWT_SECRET,
+      AUTH_USERNAME: 'admin',
+      AUTH_ROLE: 'admin',
+      AUTH_PASSWORD_HASH: PASSWORD_HASH,
     }),
     ...overrides,
   };
@@ -76,6 +110,7 @@ function createConfig(overrides = {}) {
 async function startApp(options = {}) {
   const logger = options.logger ?? createLoggerSpy();
   const pool = options.pool ?? createPool();
+  const errorTracker = options.errorTracker ?? createErrorTrackerSpy();
   const fetchImpl =
     options.fetchImpl ??
     (async () => ({
@@ -90,29 +125,41 @@ async function startApp(options = {}) {
     logger,
     pool,
     fetchImpl,
+    errorTracker,
     clock: () => NOW,
     ...(options.timers ? { timers: options.timers } : {}),
   });
 
   const { port } = await app.start({ host: '127.0.0.1', port: 0 });
-  return { app, pool, logger, baseUrl: `http://127.0.0.1:${port}` };
+  const token = app.authService.issueToken({ username: 'admin', role: 'admin' }).token;
+  return { app, pool, logger, errorTracker, token, baseUrl: `http://127.0.0.1:${port}` };
 }
 
 describe('createApp', () => {
   test('arranca el servidor, siembra por startup y responde /health y /api/games', async () => {
-    const { app, pool, baseUrl } = await startApp();
+    const { app, pool, baseUrl, token, errorTracker } = await startApp();
     try {
       const health = await fetch(`${baseUrl}/health`);
       assert.equal(health.status, 200);
 
       await app.startupRefresh;
-      const games = await fetch(`${baseUrl}/api/games`);
+      await app.scheduler.task();
+      assert.deepEqual(
+        errorTracker.checkIns.map((checkIn) => checkIn.type),
+        ['start', 'finish'],
+      );
+      assert.equal(errorTracker.checkIns[1].status, 'ok');
+
+      const unauthorized = await fetch(`${baseUrl}/api/games`);
+      assert.equal(unauthorized.status, 401);
+
+      const games = await fetch(`${baseUrl}/api/games`, { headers: authHeaders(token) });
       const body = await games.json();
 
       assert.equal(games.status, 200);
       assert.equal(body.data.length, 1);
       assert.equal(body.data[0].title, 'Juego');
-      assert.equal(body.pagination.total, 2);
+      assert.equal(body.pagination.totalRecords, 2);
 
       assert.ok(pool.calls.some((call) => /INSERT INTO free_games/.test(call.sql)));
       assert.equal(app.started, true);
@@ -121,11 +168,34 @@ describe('createApp', () => {
     }
   });
 
-  test('ejecuta un refresco manual por HTTP', async () => {
+  test('permite iniciar sesión y consultar /api/auth/me', async () => {
     const { app, baseUrl } = await startApp();
     try {
+      const login = await fetch(`${baseUrl}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: 'admin', password: PASSWORD }),
+      });
+      const session = await login.json();
+      assert.equal(login.status, 200);
+
+      const me = await fetch(`${baseUrl}/api/auth/me`, {
+        headers: authHeaders(session.token),
+      });
+      assert.deepEqual(await me.json(), { username: 'admin', role: 'admin' });
+    } finally {
+      await app.stop();
+    }
+  });
+
+  test('ejecuta un refresco manual por HTTP', async () => {
+    const { app, baseUrl, token } = await startApp();
+    try {
       await app.startupRefresh;
-      const response = await fetch(`${baseUrl}/api/games/refresh`, { method: 'POST' });
+      const response = await fetch(`${baseUrl}/api/games/refresh`, {
+        method: 'POST',
+        headers: authHeaders(token),
+      });
       const body = await response.json();
 
       assert.equal(response.status, 200);
@@ -164,6 +234,7 @@ describe('createApp', () => {
 
   test('registra el fallo del refresco de arranque sin romper el servidor', async () => {
     const logger = createLoggerSpy();
+    const errorTracker = createErrorTrackerSpy();
     const pool = createPool();
     pool.query = async (sql, params) => {
       if (/INSERT INTO free_games/.test(sql)) {
@@ -172,10 +243,22 @@ describe('createApp', () => {
       return [{ total: 0 }];
     };
 
-    const { app, baseUrl } = await startApp({ logger, pool });
+    const { app, baseUrl } = await startApp({ logger, pool, errorTracker });
     try {
       await app.startupRefresh;
       assert.equal(logger.errors.length >= 1, true);
+      assert.ok(
+        errorTracker.captures.some((capture) => capture.context.source === 'startup-refresh'),
+      );
+
+      await assert.rejects(app.scheduler.task(), /MariaDB caída/);
+      assert.ok(errorTracker.captures.some((capture) => capture.context.source === 'scheduler'));
+      assert.deepEqual(
+        errorTracker.checkIns.map((checkIn) => checkIn.type),
+        ['start', 'finish'],
+      );
+      assert.equal(errorTracker.checkIns[1].status, 'error');
+
       const health = await fetch(`${baseUrl}/health`);
       assert.equal(health.status, 200);
     } finally {
@@ -202,3 +285,4 @@ describe('createApp', () => {
     assert.throws(() => createApp({ config: createConfig() }), /pool/i);
   });
 });
+

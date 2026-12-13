@@ -1,7 +1,11 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { GamesQueryService } from '../../../src/services/games-query-service.js';
+import {
+  GamesQueryService,
+  DEFAULT_LIMIT,
+  DEFAULT_PAGE,
+} from '../../../src/services/games-query-service.js';
 import { ValidationError } from '../../../src/lib/errors.js';
 
 const NOW = new Date('2026-12-13T17:00:00.000Z');
@@ -37,44 +41,59 @@ const sample = {
 };
 
 describe('GamesQueryService.list', () => {
-  test('usa límite y offset por defecto y devuelve metadatos de paginación', async () => {
+  test('usa page=1 y limit=10 por defecto y devuelve el contrato de backend-node20', async () => {
     const repository = createRepository([sample], 10);
     const service = new GamesQueryService({ repository });
 
     const result = await service.list();
 
-    assert.equal(result.limit, 50);
-    assert.equal(result.offset, 0);
-    assert.equal(result.total, 10);
-    assert.equal(result.hasMore, true);
-    assert.deepEqual(result.items, [sample]);
-    assert.deepEqual(repository.calls[0].options, { limit: 50, offset: 0, store: null });
+    assert.deepEqual(result, {
+      data: [sample],
+      pagination: {
+        currentPage: DEFAULT_PAGE,
+        perPage: DEFAULT_LIMIT,
+        totalRecords: 10,
+        totalPages: 1,
+      },
+    });
+    assert.deepEqual(repository.calls[0].options, { limit: 10, offset: 0, store: null });
   });
 
-  test('acepta parámetros en formato texto', async () => {
-    const repository = createRepository([sample], 1);
+  test('acepta page y limit en formato texto y calcula el offset', async () => {
+    const repository = createRepository([sample], 25);
     const service = new GamesQueryService({ repository });
 
-    const result = await service.list({ limit: '1', offset: '2', store: ' EPIC ' });
+    const result = await service.list({ page: '2', limit: '5', store: ' EPIC ' });
 
-    assert.equal(result.limit, 1);
-    assert.equal(result.offset, 2);
-    assert.deepEqual(repository.calls[0].options, { limit: 1, offset: 2, store: 'epic' });
+    assert.deepEqual(result.pagination, {
+      currentPage: 2,
+      perPage: 5,
+      totalRecords: 25,
+      totalPages: 5,
+    });
+    assert.deepEqual(repository.calls[0].options, { limit: 5, offset: 5, store: 'epic' });
     assert.deepEqual(repository.calls[1].options, { store: 'epic' });
-    assert.equal(result.hasMore, false);
+  });
+
+  test('valores inválidos o no numéricos caen a los defaults, como en backend-node20', async () => {
+    const repository = createRepository([], 0);
+    const service = new GamesQueryService({ repository });
+
+    await service.list({ page: 'abc', limit: 'xyz' });
+    assert.deepEqual(repository.calls[0].options, { limit: 10, offset: 0, store: null });
+
+    repository.calls.length = 0;
+    await service.list({ page: '0', limit: '0' });
+    assert.deepEqual(repository.calls[0].options, { limit: 10, offset: 0, store: null });
   });
 
   test('recorta el límite al máximo configurado', async () => {
-    const service = new GamesQueryService({
-      repository: createRepository([], 0),
-      maxLimit: 100,
-      defaultLimit: 25,
-    });
+    const repository = createRepository([], 0);
+    const service = new GamesQueryService({ repository, maxLimit: 100 });
 
-    const result = await service.list({ limit: 500 });
+    await service.list({ limit: 500 });
 
-    assert.equal(result.limit, 100);
-    assert.equal(result.offset, 0);
+    assert.deepEqual(repository.calls[0].options, { limit: 100, offset: 0, store: null });
   });
 
   test('trata la tienda vacía como sin filtro', async () => {
@@ -86,20 +105,11 @@ describe('GamesQueryService.list', () => {
     assert.equal(repository.calls[0].options.store, null);
   });
 
-  test('rechaza límites y offsets inválidos', async () => {
+  test('rechaza tiendas desconocidas y no textuales', async () => {
     const service = new GamesQueryService({ repository: createRepository() });
 
-    for (const limit of ['0', '-5', 'abc', '1.5', 0, -1]) {
-      await assert.rejects(service.list({ limit }), ValidationError, `limit=${limit}`);
-    }
-    for (const offset of ['-1', 'abc', '1.5', -1]) {
-      await assert.rejects(service.list({ offset }), ValidationError, `offset=${offset}`);
-    }
-  });
-
-  test('rechaza tiendas desconocidas', async () => {
-    const service = new GamesQueryService({ repository: createRepository() });
     await assert.rejects(service.list({ store: 'origin' }), ValidationError);
+    await assert.rejects(service.list({ store: 123 }), ValidationError);
   });
 
   test('propaga los errores del repositorio', async () => {

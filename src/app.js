@@ -5,6 +5,8 @@ import { FreeGamesService } from './services/free-games-service.js';
 import { GamesQueryService } from './services/games-query-service.js';
 import { DailyScheduler } from './scheduler/daily-scheduler.js';
 import { createHttpServer } from './http/server.js';
+import { createAuthService } from './auth/service.js';
+import { NOOP_ERROR_TRACKER } from './observability/sentry.js';
 import { NOOP_LOGGER } from './logger.js';
 
 /**
@@ -18,6 +20,7 @@ import { NOOP_LOGGER } from './logger.js';
  *   fetchImpl?: typeof fetch,
  *   clock?: () => Date,
  *   timers?: { setTimeout: Function, clearTimeout: Function },
+ *   errorTracker?: { captureException: Function },
  * }} options
  */
 export function createApp({
@@ -27,6 +30,7 @@ export function createApp({
   fetchImpl,
   clock = () => new Date(),
   timers,
+  errorTracker = NOOP_ERROR_TRACKER,
 }) {
   if (!pool || typeof pool.query !== 'function') {
     throw new Error('createApp requiere un pool de MariaDB válido');
@@ -42,8 +46,29 @@ export function createApp({
   const repository = new GamesRepository({ pool });
   const freeGamesService = new FreeGamesService({ providers, repository, logger, clock });
   const gamesQueryService = new GamesQueryService({ repository });
+  const authService = createAuthService({ auth: config.auth });
+  const monitorConfig = {
+    schedule: {
+      type: 'crontab',
+      value: `${config.schedule.minute} ${config.schedule.hour} * * *`,
+    },
+    timezone: config.schedule.timeZone,
+    checkinMargin: 15,
+    maxRuntime: 30,
+  };
+  const schedulerTask = async () => {
+    const checkInId = errorTracker.startCheckIn('free-games-refresh', monitorConfig);
+    try {
+      await freeGamesService.refresh();
+      errorTracker.finishCheckIn(checkInId, 'ok');
+    } catch (error) {
+      errorTracker.finishCheckIn(checkInId, 'error');
+      errorTracker.captureException(error, { source: 'scheduler' });
+      throw error;
+    }
+  };
   const scheduler = new DailyScheduler({
-    task: () => freeGamesService.refresh(),
+    task: schedulerTask,
     hour: config.schedule.hour,
     minute: config.schedule.minute,
     timeZone: config.schedule.timeZone,
@@ -54,8 +79,11 @@ export function createApp({
   const server = createHttpServer({
     gamesQueryService,
     freeGamesService,
+    authService,
+    security: config.security,
+    nodeEnv: config.nodeEnv,
     logger,
-    refreshToken: config.refreshToken,
+    errorTracker,
   });
 
   let started = false;
@@ -91,6 +119,7 @@ export function createApp({
 
     if (config.schedule.runOnStartup) {
       startupRefresh = freeGamesService.refresh().catch((error) => {
+        errorTracker.captureException(error, { source: 'startup-refresh' });
         logger.error('Falló el refresco de arranque', { error });
         return null;
       });
@@ -133,6 +162,8 @@ export function createApp({
     repository,
     freeGamesService,
     gamesQueryService,
+    authService,
+    errorTracker,
     scheduler,
     server,
     start,

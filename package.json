@@ -17,7 +17,10 @@
     "test:integration": "node --test --env-file-if-exists=.env \"tests/integration/**/*.test.js\"",
     "migrate": "node --env-file-if-exists=.env scripts/migrate.js",
     "smoke": "node --env-file-if-exists=.env scripts/smoke.js",
-    "fixtures": "node scripts/capture-fixtures.js"
+    "fixtures": "node scripts/capture-fixtures.js",
+    "docker:build": "docker build -t free-games-node .",
+    "docker:run": "docker run --rm -p 3003:3003 --env-file .env free-games-node",
+    "test:coverage:lcov": "node --experimental-test-coverage --test-coverage-include=\"src/**/*.js\" --test-coverage-exclude=\"src/index.js\" --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test \"tests/unit/**/*.test.js\" && node scripts/normalize-lcov.js"
   },
   "keywords": [
     "free-games",
@@ -30,6 +33,9 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@sentry/node": "^11.27.0",
+    "bcryptjs": "^3.0.3",
+    "jsonwebtoken": "^9.0.3",
     "mariadb": "^3.5.5"
   }
 }

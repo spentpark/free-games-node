@@ -1,31 +1,31 @@
 import { STORE_IDS } from '../domain/game.js';
 import { ValidationError } from '../lib/errors.js';
+import { buildPaginatedResult } from './pagination.js';
+
+export const DEFAULT_PAGE = 1;
+export const DEFAULT_LIMIT = 10;
+export const MAX_LIMIT = 200;
 
 /**
+ * Parseo laxo de paginación, igual que `backend-node20`: valores ausentes o no
+ * numéricos caen al default. Se acota el límite para proteger la base de datos.
+ *
  * @param {unknown} value
- * @param {string} field
- * @param {{ fallback: number, min: number, max?: number, clamp?: boolean }} options
+ * @param {number} fallback
  */
-function parseInteger(value, field, { fallback, min, max = Number.MAX_SAFE_INTEGER, clamp = false }) {
+function parsePositiveInteger(value, fallback) {
   if (value === undefined || value === null || value === '') {
     return fallback;
   }
-
-  const parsed = typeof value === 'number' ? value : Number(value);
-  if (!Number.isInteger(parsed) || parsed < min) {
-    throw new ValidationError(field, `${field} debe ser un entero mayor o igual a ${min}`);
-  }
-  if (clamp && parsed > max) {
-    return max;
-  }
-  if (parsed > max) {
-    throw new ValidationError(field, `${field} debe ser menor o igual a ${max}`);
-  }
-  return parsed;
+  const parsed = Number.parseInt(String(value), 10);
+  return Number.isInteger(parsed) && parsed >= 1 ? parsed : fallback;
 }
 
 /**
  * Servicio de consulta de juegos guardados (del más reciente al más antiguo).
+ *
+ * Devuelve el mismo contrato de paginación que `backend-node20`:
+ * `{ data, pagination: { currentPage, perPage, totalRecords, totalPages } }`.
  */
 export class GamesQueryService {
   /**
@@ -34,11 +34,10 @@ export class GamesQueryService {
    *     findGames: (options: { limit: number, offset: number, store: string|null }) => Promise<import('../domain/game.js').Game[]>,
    *     countGames: (options: { store: string|null }) => Promise<number>,
    *   },
-   *   defaultLimit?: number,
    *   maxLimit?: number,
    * }} options
    */
-  constructor({ repository, defaultLimit = 50, maxLimit = 200 }) {
+  constructor({ repository, maxLimit = MAX_LIMIT }) {
     if (
       !repository ||
       typeof repository.findGames !== 'function' ||
@@ -47,37 +46,24 @@ export class GamesQueryService {
       throw new Error('GamesQueryService requiere un repository válido');
     }
     this.repository = repository;
-    this.defaultLimit = defaultLimit;
     this.maxLimit = maxLimit;
   }
 
   /**
-   * @param {{ limit?: unknown, offset?: unknown, store?: unknown }} [query]
+   * @param {{ page?: unknown, limit?: unknown, store?: unknown }} [query]
    */
-  async list({ limit, offset, store } = {}) {
-    const parsedLimit = parseInteger(limit, 'limit', {
-      fallback: this.defaultLimit,
-      min: 1,
-      max: this.maxLimit,
-      clamp: true,
-    });
-    const parsedOffset = parseInteger(offset, 'offset', { fallback: 0, min: 0 });
+  async list({ page, limit, store } = {}) {
+    const currentPage = parsePositiveInteger(page, DEFAULT_PAGE);
+    const perPage = Math.min(parsePositiveInteger(limit, DEFAULT_LIMIT), this.maxLimit);
     const parsedStore = this.parseStore(store);
+    const offset = (currentPage - 1) * perPage;
 
     const [items, total] = await Promise.all([
-      this.repository.findGames({ limit: parsedLimit, offset: parsedOffset, store: parsedStore }),
+      this.repository.findGames({ limit: perPage, offset, store: parsedStore }),
       this.repository.countGames({ store: parsedStore }),
     ]);
 
-    const games = items ?? [];
-
-    return {
-      items: games,
-      total,
-      limit: parsedLimit,
-      offset: parsedOffset,
-      hasMore: parsedOffset + games.length < total,
-    };
+    return buildPaginatedResult(items, total, currentPage, perPage);
   }
 
   /**

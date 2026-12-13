@@ -39,6 +39,39 @@ const ENDPOINT_ENV_VARS = Object.freeze({
   amazonFeed: 'LOOTSCRAPER_AMAZON_URL',
 });
 
+/** Orígenes permitidos por defecto (frontends del holding y desarrollo local). */
+export const DEFAULT_CORS_ORIGINS = Object.freeze([
+  'http://localhost:3003',
+  'http://127.0.0.1:3003',
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'http://localhost:4200',
+  'http://127.0.0.1:4200',
+  'http://localhost:4300',
+  'http://127.0.0.1:4300',
+  'http://localhost:4000',
+  'http://127.0.0.1:4000',
+  'http://localhost:8065',
+  'http://127.0.0.1:8065',
+  'http://192.168.1.82:8065',
+  'http://200.83.105.123:8065',
+  'http://localhost',
+  'https://tudominio.com',
+]);
+
+/** Tamaño máximo del cuerpo JSON aceptado por la API (10 KB, como Express). */
+export const JSON_BODY_LIMIT_BYTES = 10 * 1024;
+
+/** Longitud mínima recomendada del secreto HS256. */
+export const MIN_JWT_SECRET_LENGTH = 32;
+
+const DEFAULT_JWT_EXPIRES_IN = '1h';
+const DEFAULT_JWT_ISSUER = 'rss-game-node';
+const DEFAULT_JWT_AUDIENCE = 'rss-game-node-api';
+const DEFAULT_AUTH_USERNAME = 'admin';
+const DEFAULT_AUTH_ROLE = 'admin';
+const DEFAULT_TRACES_SAMPLE_RATE = 0;
+
 /**
  * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} env
  * @param {string} key
@@ -196,15 +229,175 @@ function readEndpoints(env) {
 }
 
 /**
+ * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} env
+ */
+function readCorsOrigins(env) {
+  const raw = env.CORS_ORIGINS;
+  if (raw === undefined || raw === null || String(raw).trim() === '') {
+    return [...DEFAULT_CORS_ORIGINS];
+  }
+
+  const origins = [];
+  for (const value of String(raw).split(',')) {
+    const origin = value.trim().replace(/\/+$/, '');
+    if (!origin) {
+      continue;
+    }
+    try {
+      const parsed = new URL(origin);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+        throw new Error('protocolo no permitido');
+      }
+    } catch {
+      throw new ConfigError('CORS_ORIGINS', `Origen CORS inválido: ${origin}`);
+    }
+    if (!origins.includes(origin)) {
+      origins.push(origin);
+    }
+  }
+
+  if (origins.length === 0) {
+    throw new ConfigError('CORS_ORIGINS', 'CORS_ORIGINS debe incluir al menos un origen');
+  }
+  return origins;
+}
+
+/**
+ * Configuración JWT compartida con el resto de servicios del holding.
+ * En producción falla cerrado si falta el secreto o el hash de la contraseña.
+ *
+ * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} env
+ * @param {string} nodeEnv
+ */
+function readAuthConfiguration(env, nodeEnv) {
+  const jwtSecret = readString(env, 'JWT_SECRET', '');
+  const passwordHash = readString(env, 'AUTH_PASSWORD_HASH', '');
+  const configured = jwtSecret !== '' && passwordHash !== '';
+
+  if (nodeEnv === 'production') {
+    if (!jwtSecret) {
+      throw new ConfigError('JWT_SECRET', 'JWT_SECRET es obligatorio en producción');
+    }
+    if (jwtSecret.length < MIN_JWT_SECRET_LENGTH) {
+      throw new ConfigError(
+        'JWT_SECRET',
+        `JWT_SECRET debe tener al menos ${MIN_JWT_SECRET_LENGTH} caracteres en producción`,
+      );
+    }
+    if (!passwordHash) {
+      throw new ConfigError(
+        'AUTH_PASSWORD_HASH',
+        'AUTH_PASSWORD_HASH es obligatorio en producción',
+      );
+    }
+  }
+
+  return {
+    jwtSecret,
+    jwtExpiresIn: readString(env, 'JWT_EXPIRES_IN', DEFAULT_JWT_EXPIRES_IN),
+    jwtIssuer: readString(env, 'JWT_ISSUER', DEFAULT_JWT_ISSUER),
+    jwtAudience: readString(env, 'JWT_AUDIENCE', DEFAULT_JWT_AUDIENCE),
+    username: readString(env, 'AUTH_USERNAME', DEFAULT_AUTH_USERNAME),
+    role: readString(env, 'AUTH_ROLE', DEFAULT_AUTH_ROLE),
+    passwordHash,
+    configured,
+  };
+}
+
+/**
+ * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} env
+ */
+function readSecurityConfiguration(env) {
+  return {
+    corsOrigins: readCorsOrigins(env),
+    trustProxy: readBoolean(env, 'TRUST_PROXY', false),
+    jsonBodyLimitBytes: JSON_BODY_LIMIT_BYTES,
+    rateLimit: {
+      apiWindowMs: readInteger(env, 'API_RATE_LIMIT_WINDOW_MS', 900000, {
+        min: 1000,
+        max: 86400000,
+      }),
+      apiMax: readInteger(env, 'API_RATE_LIMIT_MAX', 300, { min: 1, max: 100000 }),
+      authWindowMs: readInteger(env, 'AUTH_RATE_LIMIT_WINDOW_MS', 900000, {
+        min: 1000,
+        max: 86400000,
+      }),
+      authMax: readInteger(env, 'AUTH_RATE_LIMIT_MAX', 5, { min: 1, max: 1000 }),
+    },
+  };
+}
+
+/**
+ * DSN de Sentry: vacío desactiva la observabilidad (no se envía nada).
+ * Se valida con el mismo formato que el SDK: `https://<publicKey>@<host>/<projectId>`
+ * (publicKey alfanumérica, projectId numérico, host/path de self-hosted permitidos).
+ *
+ * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} env
+ */
+function readSentryDsn(env) {
+  const raw = env.SENTRY_DSN;
+  if (raw === undefined || raw === null || String(raw).trim() === '') {
+    return '';
+  }
+
+  const value = String(raw).trim();
+  const match = /^(https?):\/\/(\w+)@([\w.-]+)(?::\d+)?\/(.+)$/.exec(value);
+  const projectId = match ? match[4].split('/').pop() : '';
+  if (!match || !/^\d+$/.test(projectId)) {
+    throw new ConfigError('SENTRY_DSN', 'SENTRY_DSN debe ser una URL de Sentry válida');
+  }
+  return value;
+}
+
+/**
+ * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} env
+ */
+function readTracesSampleRate(env) {
+  const raw = env.SENTRY_TRACES_SAMPLE_RATE;
+  if (raw === undefined || raw === null || String(raw).trim() === '') {
+    return DEFAULT_TRACES_SAMPLE_RATE;
+  }
+
+  const value = Number(String(raw).trim());
+  if (!Number.isFinite(value) || value < 0 || value > 1) {
+    throw new ConfigError(
+      'SENTRY_TRACES_SAMPLE_RATE',
+      'SENTRY_TRACES_SAMPLE_RATE debe ser un número entre 0 y 1',
+    );
+  }
+  return value;
+}
+
+/**
+ * Observabilidad opcional con Sentry. Sin DSN queda deshabilitada y todos los
+ * hooks son no-op.
+ *
+ * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} env
+ * @param {string} nodeEnv
+ */
+function readSentryConfiguration(env, nodeEnv) {
+  const dsn = readSentryDsn(env);
+
+  return {
+    dsn,
+    enabled: dsn !== '' && readBoolean(env, 'SENTRY_ENABLED', true),
+    environment: readString(env, 'SENTRY_ENVIRONMENT', nodeEnv),
+    release: readString(env, 'SENTRY_RELEASE', '') || null,
+    tracesSampleRate: readTracesSampleRate(env),
+    debug: readBoolean(env, 'SENTRY_DEBUG', false),
+  };
+}
+
+/**
  * Carga y valida la configuración desde variables de entorno.
  *
  * @param {NodeJS.ProcessEnv|Record<string, string|undefined>} [env]
  */
 export function loadConfig(env = process.env) {
-  const refreshToken = readString(env, 'REFRESH_TOKEN', '');
+  const nodeEnv = readString(env, 'NODE_ENV', 'development');
 
   return {
-    nodeEnv: readString(env, 'NODE_ENV', 'development'),
+    nodeEnv,
     logLevel: readLogLevel(env),
     server: {
       host: readString(env, 'HOST', '0.0.0.0'),
@@ -226,7 +419,9 @@ export function loadConfig(env = process.env) {
       runOnStartup: readBoolean(env, 'RUN_ON_STARTUP', true),
     },
     providers: readProviders(env),
-    refreshToken: refreshToken === '' ? null : refreshToken,
+    auth: readAuthConfiguration(env, nodeEnv),
+    security: readSecurityConfiguration(env),
+    sentry: readSentryConfiguration(env, nodeEnv),
     http: {
       timeoutMs: readInteger(env, 'HTTP_TIMEOUT_MS', 15000, { min: 100, max: 120000 }),
       retries: readInteger(env, 'HTTP_RETRIES', 2, { min: 0, max: 10 }),
