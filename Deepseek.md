@@ -555,7 +555,13 @@ El archivo [`sonar-project.properties`](sonar-project.properties) define:
 - Cobertura en `coverage/lcov.info` mediante
   `sonar.javascript.lcov.reportPaths`; `src/index.js` queda excluido de la
   métrica (bootstrap verificado con E2E).
-- `sonar.scm.provider=git` y `sonar.qualitygate.wait=true`.
+- `sonar.scm.provider=git`; el Quality Gate se consulta en el dashboard y no
+  bloquea el pipeline (`sonar.qualitygate.wait` no se usa, igual que en
+  `backend-node20`). El Compute Engine del Jenkins del holding puede tardar
+  varios minutos en procesar el reporte.
+- `sonar.javascript.node.timeout=120000`: el bridge gRPC de SonarJS espera 15 s
+  por defecto el lease de arranque; en el host del Jenkins se necesita más
+  margen (issue conocido de SonarQube Community Build 26.x).
 
 ```bash
 npm run test:coverage:lcov   # reporter lcov nativo de Node + normalización de rutas
@@ -610,7 +616,8 @@ Etapas:
 1. **Clean Install** — `npm ci`.
 2. **Build + Test + Coverage + SonarQube** — `npm run test:ci` (umbral 92% +
    `coverage/lcov.info`) y `sonar-scanner` contra `http://192.168.1.82:9000`
-   con reintentos para el bridge de Node en el agente Jenkins.
+   con `sonar.javascript.node.timeout=120000`, `maxspace=768`,
+   `debugMemory=true` y reintentos para el bridge de Node en el agente Jenkins.
 3. **Version bump** — `1.0.0-${BUILD_NUMBER}` en `package.json`/lock.
 4. **Package** — `npm pack`; archiva el `.tgz`.
 5. **Check coverage** — muestra los archivos generados.
