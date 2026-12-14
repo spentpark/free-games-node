@@ -1,0 +1,29 @@
+# Docker Compose de desarrollo local: solo MariaDB.
+#
+# Uso:
+#   docker compose -f docker-compose.dev.yml up -d
+#
+# El compose de despliegue es `docker-compose.yml` (servicio `app`), que el
+# Jenkinsfile publica en el servidor y ejecuta con Docker Compose.
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: free-games-mariadb
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: game
+      MARIADB_USER: freegames
+      MARIADB_PASSWORD: freegames
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mariadb_data:

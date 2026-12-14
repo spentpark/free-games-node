@@ -94,7 +94,9 @@ src/
 
 ```
 Dockerfile / .dockerignore     # imagen de producción no-root + healthcheck
-docker-compose.yml             # MariaDB local de desarrollo
+docker-compose.yml             # compose DEL PROYECTO para despliegue (servicio app)
+docker-compose.dev.yml         # MariaDB local de desarrollo
+Jenkinsfile                    # pipeline: tests, cobertura, Sonar, package y deploy
 sql/schema.sql                 # DDL de referencia
 sonar-project.properties       # análisis SonarQube/SonarCloud + cobertura LCOV
 ```
@@ -491,8 +493,11 @@ npm run dev             # http://localhost:3003
 ### MariaDB con Docker (solo la BD)
 
 ```bash
-docker compose up -d
+docker compose -f docker-compose.dev.yml up -d
 ```
+
+> `docker-compose.yml` es el compose **de despliegue** (servicio `app`);
+> `docker-compose.dev.yml` es el de MariaDB local.
 
 ### Imagen de la aplicación
 
@@ -586,6 +591,47 @@ la imagen Docker y (con `SONAR_TOKEN`) análisis SonarQube.
 > `startup_failure` en todos los repos privados (también `backend-node20`).
 > Hay que revisar billing/límite de Actions en la cuenta o usar un runner
 > self-hosted; no es un error del YAML (validado con `actionlint`).
+
+### Pipeline Jenkins
+
+[`Jenkinsfile`](Jenkinsfile) replica el pipeline de `backend-node20` adaptado a
+este proyecto. Requiere en el Jenkins de `192.168.1.82`:
+
+- Tool Node.js **`node24`** y tool **`SonarScannerCLI`**.
+- Credenciales **`sonar-token`** (token de SonarQube) y **`docker-server-ssh`**
+  (usuario `spentpark` + clave privada con acceso al servidor Docker).
+- En el servidor, `${DEPLOY_DIR}/.env.production` (modo 600) con
+  `DB_*`, `JWT_SECRET`, `AUTH_PASSWORD_HASH`, `SENTRY_DSN`, `NODE_ENV=production`,
+  `HOST=0.0.0.0` y `PORT=3000`. Ese archivo **no se sincroniza** desde el
+  workspace; el pipeline valida que exista y que tenga las claves críticas.
+
+Etapas:
+
+1. **Clean Install** — `npm ci`.
+2. **Build + Test + Coverage + SonarQube** — `npm run test:ci` (umbral 92% +
+   `coverage/lcov.info`) y `sonar-scanner` contra `http://192.168.1.82:9000`
+   con reintentos para el bridge de Node en el agente Jenkins.
+3. **Version bump** — `1.0.0-${BUILD_NUMBER}` en `package.json`/lock.
+4. **Package** — `npm pack`; archiva el `.tgz`.
+5. **Check coverage** — muestra los archivos generados.
+6. **Deploy** — por SSH: valida servidor, ubica `DEPLOY_DIR`, sincroniza el repo
+   en `${DEPLOY_DIR}/free-games-node`, publica el `docker-compose.yml` del
+   proyecto en `${DEPLOY_DIR}/docker-compose.yml`, construye la imagen
+   `free-games-node` (antes de detener la versión anterior), retira un
+   contenedor legado creado con `docker run` si existe, ejecuta
+   `docker compose up -d --force-recreate app`, verifica que el contenedor use
+   la imagen recién construida y espera `GET /health` en el puerto `3003`.
+
+Parámetros: `DEPLOY_ENABLED`, `DEPLOY_HOST` (`192.168.1.82`), `SSH_CREDENTIALS_ID`,
+`DEPLOY_DIR` (por defecto `/home/spentpark/gitDeploy/free-games-node`),
+`COMPOSE_FILE`, `COMPOSE_SERVICE` (`app`), `CONTAINER_NAME` (`free-games-node`),
+`APP_PORT` (`3003`) y `PROBE_PATH` (`/health`).
+
+> El tramo de despliegue se validó manualmente contra `192.168.1.82`: la app
+> quedó corriendo con Compose (`free-games-node`, etiquetas
+> `com.docker.compose.project=free-games-node`) y `/health` respondió OK.
+> El job de Jenkins completo no se ejecutó desde aquí porque la API de Jenkins
+> requiere autenticación.
 
 ### Organización
 
