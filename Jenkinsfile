@@ -107,8 +107,9 @@ pipeline {
                                     -Dsonar.host.url="$SONAR_HOST_URL" \
                                     -Dsonar.token="$SONAR_TOKEN" \
                                     -Dsonar.nodejs.executable="$NODE_EXEC" \
-                                    -Dsonar.javascript.node.maxspace=1024 \
-                                    -Dsonar.scanner.skipSystemTruststore=true; then
+                                    -Dsonar.javascript.node.maxspace=768 \
+                                    -Dsonar.scanner.skipSystemTruststore=true \
+                                    -Dsonar.javascript.node.debugMemory=true; then
                                     echo "SonarQube analysis OK (intento ${SCAN_ATTEMPT})."
                                     break
                                 fi
