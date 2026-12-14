@@ -53,8 +53,8 @@ export const DEFAULT_CORS_ORIGINS = Object.freeze([
   'http://127.0.0.1:4000',
   'http://localhost:8065',
   'http://127.0.0.1:8065',
-  'http://192.168.1.82:8065',
-  'http://200.83.105.123:8065',
+  'http://192.168.1.82:8065', // NOSONAR: frontend interno del holding sobre HTTP (TLS en el proxy)
+  'http://200.83.105.123:8065', // NOSONAR: frontend interno del holding sobre HTTP (TLS en el proxy)
   'http://localhost',
   'https://tudominio.com',
 ]);

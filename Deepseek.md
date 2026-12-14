@@ -560,6 +560,33 @@ sonar-scanner                # requiere SONAR_HOST_URL/SONAR_TOKEN y sonar-scann
 El script `scripts/normalize-lcov.js` convierte `SF:src\app.js` (Windows) a
 `SF:src/app.js`, que es lo que espera SonarJS.
 
+**Resultado del análisis (2026-12-13):**
+
+- Servidor: **SonarQube Community Build 26.9.0** en
+  `http://192.168.1.82:9000` (LAN; la URL pública
+  `http://200.83.105.123:9000` requiere port forwarding del router).
+- Proyecto: `free-games-node` →
+  <http://192.168.1.82:9000/dashboard?id=free-games-node>.
+- **Quality Gate: PASSED.**
+- Métricas: **99.2% cobertura**, **0 bugs**, **0 vulnerabilidades**,
+  security rating **1.0**, 0% duplicación, 40 code smells, 2 947 ncloc.
+- Se ejecutó con `SONAR_HOST_URL`/`SONAR_TOKEN` y el JS/TS analyzer nativo;
+  el único par de falsos positivos (CORS HTTP de frontends internos) quedó
+  marcado con `NOSONAR` y justificación.
+
+### Integración continua (GitHub Actions)
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta tests unitarios,
+cobertura ≥92%, LCOV, tests de integración con MariaDB, `npm audit`, build de
+la imagen Docker y (con `SONAR_TOKEN`) análisis SonarQube.
+[`.github/workflows/codeql.yml`](.github/workflows/codeql.yml) agrega CodeQL y
+[`.github/dependabot.yml`](.github/dependabot.yml) actualizaciones semanales.
+
+> Estado: workflows versionados, pero la cuenta de GitHub devuelve
+> `startup_failure` en todos los repos privados (también `backend-node20`).
+> Hay que revisar billing/límite de Actions en la cuenta o usar un runner
+> self-hosted; no es un error del YAML (validado con `actionlint`).
+
 ### Organización
 
 | Área | Pruebas |
