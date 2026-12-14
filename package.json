@@ -20,7 +20,7 @@
     "fixtures": "node scripts/capture-fixtures.js",
     "docker:build": "docker build -t free-games-node .",
     "docker:run": "docker run --rm -p 3003:3003 --env-file .env free-games-node",
-    "test:coverage:lcov": "node --experimental-test-coverage --test-coverage-include=\"src/**/*.js\" --test-coverage-exclude=\"src/index.js\" --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test \"tests/unit/**/*.test.js\" && node scripts/normalize-lcov.js",
+    "test:coverage:lcov": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --experimental-test-coverage --test-coverage-include=\"src/**/*.js\" --test-coverage-exclude=\"src/index.js\" --test-reporter=lcov --test-reporter-destination=coverage/lcov.info --test \"tests/unit/**/*.test.js\" && node scripts/normalize-lcov.js",
     "test:ci": "npm run test:coverage && npm run test:coverage:lcov"
   },
   "keywords": [
