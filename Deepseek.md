@@ -634,11 +634,15 @@ Parámetros: `DEPLOY_ENABLED`, `DEPLOY_HOST` (`192.168.1.82`), `SSH_CREDENTIALS_
 `COMPOSE_FILE`, `COMPOSE_SERVICE` (`app`), `CONTAINER_NAME` (`free-games-node`),
 `APP_PORT` (`3003`) y `PROBE_PATH` (`/health`).
 
-> El tramo de despliegue se validó manualmente contra `192.168.1.82`: la app
-> quedó corriendo con Compose (`free-games-node`, etiquetas
-> `com.docker.compose.project=free-games-node`) y `/health` respondió OK.
-> El job de Jenkins completo no se ejecutó desde aquí porque la API de Jenkins
-> requiere autenticación.
+> El pipeline se ejecutó completo en Jenkins (build #6, 2026-12-14) con
+> resultado **SUCCESS**: tests, cobertura, SonarQube, version bump
+> (`1.0.0-6`), package y deploy. El host del Jenkins es lento: el análisis JS
+> tardó ~5 min y el Compute Engine de Sonar no se espera desde el pipeline.
+> Con `sonar.javascript.node.timeout=120000` el bridge gRPC de SonarJS arrancó
+> en el primer intento. El despliegue dejó `free-games-node` corriendo con
+> Compose y `/health`, login JWT y `/api/games` (101 juegos) verificados.
+> El fix del reporter LCOV (`mkdirSync('coverage')` en `test:coverage:lcov`)
+> también quedó validado en el build #6.
 
 ### Organización
 
