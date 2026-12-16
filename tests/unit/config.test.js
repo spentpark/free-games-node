@@ -264,6 +264,18 @@ describe('loadConfig', () => {
     assert.throws(() => loadConfig({ DB_NAME: 'game; DROP DATABASE game' }), ConfigError);
   });
 
+  test('la allowlist CORS por defecto incluye los frontends del holding', () => {
+    for (const origin of [
+      'http://localhost:4200',
+      'http://192.168.1.82:4200',
+      'http://200.83.105.123:4200',
+      'http://192.168.1.82:4300',
+      'http://200.83.105.123:4300',
+    ]) {
+      assert.ok(DEFAULT_CORS_ORIGINS.includes(origin), `falta ${origin}`);
+    }
+  });
+
   test('rechaza orígenes CORS inválidos o vacíos', () => {
     assert.throws(() => loadConfig({ CORS_ORIGINS: 'no-es-url' }), (error) => {
       assert.ok(error instanceof ConfigError);

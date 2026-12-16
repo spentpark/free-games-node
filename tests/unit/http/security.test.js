@@ -160,6 +160,7 @@ describe('createCors', () => {
     assert.equal(res.endCalls, 1);
     assert.match(res.headers['access-control-allow-methods'], /GET/);
     assert.match(res.headers['access-control-allow-headers'], /Authorization/);
+    assert.match(res.headers['access-control-allow-headers'], /apikey/);
     assert.equal(res.headers['access-control-max-age'], '600');
   });
 

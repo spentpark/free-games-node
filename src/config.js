@@ -53,6 +53,10 @@ export const DEFAULT_CORS_ORIGINS = Object.freeze([
   'http://127.0.0.1:4000',
   'http://localhost:8065',
   'http://127.0.0.1:8065',
+  'http://192.168.1.82:4200', // NOSONAR: frontend Ionic del holding sobre HTTP interno
+  'http://200.83.105.123:4200', // NOSONAR: frontend Ionic del holding sobre HTTP interno
+  'http://192.168.1.82:4300', // NOSONAR: frontend Angular del holding sobre HTTP interno
+  'http://200.83.105.123:4300', // NOSONAR: frontend Angular del holding sobre HTTP interno
   'http://192.168.1.82:8065', // NOSONAR: frontend interno del holding sobre HTTP (TLS en el proxy)
   'http://200.83.105.123:8065', // NOSONAR: frontend interno del holding sobre HTTP (TLS en el proxy)
   'http://localhost',

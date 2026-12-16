@@ -116,7 +116,9 @@ export function createCors({ origins = [], nodeEnv = 'development' } = {}) {
     if (String(req?.method ?? '').toUpperCase() === 'OPTIONS') {
       if (typeof origin === 'string' && isAllowed(origin)) {
         res.setHeader('Access-Control-Allow-Methods', 'GET, POST, HEAD, OPTIONS');
-        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+        // `apikey` es la cabecera que el frontend Ionic/angular añade a todas sus
+        // peticiones; sin ella el navegador bloquea el preflight de CORS.
+        res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, apikey');
         res.setHeader('Access-Control-Max-Age', '600');
       }
       res.statusCode = 204;

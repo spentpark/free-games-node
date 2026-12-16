@@ -598,6 +598,7 @@ describe('endurecimiento de la capa HTTP', () => {
       assert.equal(preflight.status, 204);
       assert.match(preflight.headers.get('access-control-allow-methods'), /GET/);
       assert.match(preflight.headers.get('access-control-allow-headers'), /Authorization/);
+      assert.match(preflight.headers.get('access-control-allow-headers'), /apikey/);
     });
   });
 
