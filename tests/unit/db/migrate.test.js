@@ -12,6 +12,7 @@ const config = {
     password: 'secreto',
     database: 'game',
     connectionLimit: 5,
+    connectTimeout: 9000,
   },
 };
 
@@ -48,6 +49,7 @@ describe('ensureDatabase', () => {
       port: 3307,
       user: 'usuario',
       password: 'secreto',
+      connectTimeout: 9000,
       charset: 'utf8mb4',
     });
     assert.deepEqual(calls, [

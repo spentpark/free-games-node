@@ -4,7 +4,7 @@ import { CREATE_TABLE_SQL, createDatabaseSql } from './schema.js';
  * Crea la base de datos configurada si no existe.
  *
  * @param {{
- *   config: { db: { host: string, port: number, user: string, password: string, database: string } },
+ *   config: { db: { host: string, port: number, user: string, password: string, database: string, connectTimeout?: number } },
  *   createConnection: Function,
  *   logger?: { info: Function },
  * }} options
@@ -15,6 +15,7 @@ export async function ensureDatabase({ config, createConnection, logger }) {
     port: config.db.port,
     user: config.db.user,
     password: config.db.password,
+    connectTimeout: config.db.connectTimeout ?? 10000,
     charset: 'utf8mb4',
   });
 

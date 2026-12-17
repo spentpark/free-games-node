@@ -25,7 +25,7 @@ solo las dependencias imprescindibles: driver de MariaDB, `jsonwebtoken` y
 | 1 | Ejecutar también al levantar la aplicación | `RUN_ON_STARTUP=true` → `FreeGamesService.refresh()` en `app.start()` |
 | 2 | Servicio que liste los juegos guardados del más reciente al más antiguo | `GamesQueryService` + `GET /api/games` (`ORDER BY fetched_at DESC, id DESC`) |
 | 3 | Crear `Deepseek.md` | Este documento |
-| 4 | Pruebas unitarias con cobertura de 92% | 311 pruebas unitarias; **99.59% líneas, 97.56% ramas, 97.78% funciones** |
+| 4 | Pruebas unitarias con cobertura de 92% | 313 pruebas unitarias; **99.59% líneas, 97.37% ramas, 97.78% funciones** |
 | 5 | JWT y seguridad como `backend-node20` | `src/auth/service.js`, `src/http/auth.js`, `src/http/security.js`, `src/lib/db-errors.js`, configuración en `src/config.js` |
 | 6 | Dockerfile | `Dockerfile` + `.dockerignore` (imagen multi-stage implícita en capas, usuario no-root, healthcheck) |
 | 7 | Sentry opcional | `src/observability/sentry.js` + `SENTRY_*` en `.env.example`; deshabilitado sin `SENTRY_DSN` |
@@ -451,6 +451,7 @@ Copiar `.env.example` a `.env` y ajustar:
 | `DB_USER` / `DB_PASSWORD` | `freegames` / *(vacío)* | Credenciales |
 | `DB_NAME` | `game` | Base de datos |
 | `DB_CONNECTION_LIMIT` | `5` | Conexiones del pool |
+| `DB_CONNECT_TIMEOUT_MS` | `10000` | Timeout TCP+handshake a MariaDB (el driver usa 1000 ms; en redes lentas se corta) |
 | `SCHEDULE_ENABLED` | `true` | Activa el cron diario |
 | `SCHEDULE_HOUR` / `SCHEDULE_MINUTE` | `13` / `0` | Hora local |
 | `SCHEDULE_TIMEZONE` | `America/Santiago` | Zona IANA |
@@ -529,7 +530,7 @@ npm run smoke
 ### Comandos
 
 ```bash
-npm test                 # 311 pruebas unitarias
+npm test                 # 313 pruebas unitarias
 npm run test:watch       # modo watch
 npm run test:coverage    # cobertura con umbral 92%
 npm run test:coverage:lcov # genera coverage/lcov.info (formato Sonar) y normaliza rutas
@@ -540,7 +541,7 @@ npm run test:integration # integración real con MariaDB (requiere DB_INTEGRATIO
 ### Resultado de cobertura (Node 24, `node:test --experimental-test-coverage`)
 
 ```
-all files                |  99.59 |  97.56 |  97.78
+all files                |  99.59 |  97.37 |  97.78
 ```
 
 Umbral configurado en `package.json`: **92%** en líneas, ramas y funciones.

@@ -11,6 +11,7 @@ const config = {
     password: 'secreto',
     database: 'game',
     connectionLimit: 7,
+    connectTimeout: 9000,
   },
 };
 
@@ -34,6 +35,7 @@ describe('createDatabasePool', () => {
       password: 'secreto',
       database: 'game',
       connectionLimit: 7,
+      connectTimeout: 9000,
       charset: 'utf8mb4',
       dateStrings: true,
     });

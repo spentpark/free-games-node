@@ -414,6 +414,12 @@ export function loadConfig(env = process.env) {
       password: readString(env, 'DB_PASSWORD', ''),
       database: readDatabaseName(env),
       connectionLimit: readInteger(env, 'DB_CONNECTION_LIMIT', 5, { min: 1, max: 100 }),
+      // El driver `mariadb` usa 1000 ms por defecto; en redes lentas o con el
+      // host cargado el TCP+handshake puede tardar más y abortar el arranque.
+      connectTimeout: readInteger(env, 'DB_CONNECT_TIMEOUT_MS', 10000, {
+        min: 1000,
+        max: 60000,
+      }),
     },
     schedule: {
       enabled: readBoolean(env, 'SCHEDULE_ENABLED', true),

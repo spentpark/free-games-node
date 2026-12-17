@@ -27,6 +27,7 @@ describe('loadConfig', () => {
       password: '',
       database: 'game',
       connectionLimit: 5,
+      connectTimeout: 10000,
     });
     assert.deepEqual(config.schedule, {
       enabled: true,
@@ -81,6 +82,7 @@ describe('loadConfig', () => {
       DB_PASSWORD: 'secret',
       DB_NAME: 'games_test',
       DB_CONNECTION_LIMIT: '10',
+      DB_CONNECT_TIMEOUT_MS: '20000',
       SCHEDULE_ENABLED: 'false',
       SCHEDULE_HOUR: '14',
       SCHEDULE_MINUTE: '30',
@@ -119,6 +121,7 @@ describe('loadConfig', () => {
       password: 'secret',
       database: 'games_test',
       connectionLimit: 10,
+      connectTimeout: 20000,
     });
     assert.deepEqual(config.schedule, {
       enabled: false,
@@ -262,6 +265,12 @@ describe('loadConfig', () => {
 
   test('rechaza un nombre de base de datos inseguro', () => {
     assert.throws(() => loadConfig({ DB_NAME: 'game; DROP DATABASE game' }), ConfigError);
+  });
+
+  test('rechaza un connectTimeout de BD fuera de rango', () => {
+    assert.throws(() => loadConfig({ DB_CONNECT_TIMEOUT_MS: '999' }), ConfigError);
+    assert.throws(() => loadConfig({ DB_CONNECT_TIMEOUT_MS: '60001' }), ConfigError);
+    assert.throws(() => loadConfig({ DB_CONNECT_TIMEOUT_MS: 'abc' }), ConfigError);
   });
 
   test('la allowlist CORS por defecto incluye los frontends del holding', () => {
