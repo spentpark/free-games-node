@@ -451,7 +451,7 @@ Copiar `.env.example` a `.env` y ajustar:
 | `DB_USER` / `DB_PASSWORD` | `freegames` / *(vacío)* | Credenciales |
 | `DB_NAME` | `game` | Base de datos |
 | `DB_CONNECTION_LIMIT` | `5` | Conexiones del pool |
-| `DB_CONNECT_TIMEOUT_MS` | `10000` | Timeout TCP+handshake a MariaDB (el driver usa 1000 ms; en redes lentas se corta) |
+| `DB_CONNECT_TIMEOUT_MS` | `20000` | Timeout TCP+handshake a MariaDB (el driver usa 1000 ms; en redes lentas se corta) |
 | `SCHEDULE_ENABLED` | `true` | Activa el cron diario |
 | `SCHEDULE_HOUR` / `SCHEDULE_MINUTE` | `13` / `0` | Hora local |
 | `SCHEDULE_TIMEZONE` | `America/Santiago` | Zona IANA |

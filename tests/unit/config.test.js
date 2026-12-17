@@ -27,7 +27,7 @@ describe('loadConfig', () => {
       password: '',
       database: 'game',
       connectionLimit: 5,
-      connectTimeout: 10000,
+      connectTimeout: 20000,
     });
     assert.deepEqual(config.schedule, {
       enabled: true,
